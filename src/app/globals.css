@@ -3,6 +3,18 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --apple-blue: #007AFF;
+  --apple-blue-dark: #0056CC;
+  --apple-gray-50: #F9FAFB;
+  --apple-gray-100: #F3F4F6;
+  --apple-gray-200: #E5E7EB;
+  --apple-gray-300: #D1D5DB;
+  --apple-gray-400: #9CA3AF;
+  --apple-gray-500: #6B7280;
+  --apple-gray-600: #4B5563;
+  --apple-gray-700: #374151;
+  --apple-gray-800: #1F2937;
+  --apple-gray-900: #111827;
 }
 
 @theme inline {
@@ -22,5 +34,264 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  line-height: 1.47059;
+  letter-spacing: -.022em;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Apple-style Form Components */
+.form-group {
+  @apply space-y-2;
+}
+
+.form-label {
+  @apply block text-sm font-semibold text-gray-900 mb-2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.form-input, .form-select, .form-textarea {
+  @apply w-full px-4 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 ease-in-out bg-white text-gray-900 placeholder-gray-400;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.47059;
+  letter-spacing: -.022em;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  direction: rtl;
+  text-align: right;
+  border-width: 1.5px;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  @apply outline-none;
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.12), 0 8px 30px -4px rgba(0, 0, 0, 0.08);
+  border-color: #007AFF;
+}
+
+.form-input:hover, .form-select:hover, .form-textarea:hover {
+  border-color: #86EFAC;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.06), 0 2px 4px 0 rgba(0, 0, 0, 0.03);
+}
+
+.form-error {
+  @apply text-sm text-red-600 mt-1 font-medium;
+}
+
+.apple-button-primary {
+  @apply px-8 py-4 text-white font-medium rounded-2xl focus:outline-none transition-all duration-300 ease-in-out disabled:opacity-60 disabled:cursor-not-allowed;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.23536;
+  letter-spacing: -.022em;
+  background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%);
+  box-shadow: 0 4px 14px 0 rgba(0, 122, 255, 0.25), 0 2px 6px 0 rgba(0, 122, 255, 0.15);
+  border: none;
+}
+
+.apple-button-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #0056CC 0%, #003D99 100%);
+  box-shadow: 0 8px 25px 0 rgba(0, 122, 255, 0.35), 0 4px 12px 0 rgba(0, 122, 255, 0.25);
+}
+
+.apple-button-primary:active:not(:disabled) {
+  transform: translateY(0);
+  background: linear-gradient(135deg, #0056CC 0%, #003D99 100%);
+  box-shadow: 0 2px 8px 0 rgba(0, 122, 255, 0.3);
+}
+
+.file-upload-area {
+  @apply border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-gray-400 transition-colors duration-200 bg-gray-50;
+}
+
+.file-upload-label {
+  @apply cursor-pointer flex flex-col items-center justify-center w-full h-full;
+}
+
+.file-upload-area:hover {
+  @apply bg-gray-100;
+}
+
+/* Apple-style Card */
+.apple-card {
+  @apply bg-white rounded-3xl;
+  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.08), 0 4px 15px 0 rgba(0, 0, 0, 0.04), 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Apple-style Glass Effect */
+.glass-effect {
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* Apple-style Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+/* Apple-style Focus Indicators */
+.focus-ring:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Special handling for email fields - keep LTR */
+input[type="email"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* RTL Support for buttons */
+.apple-button-primary {
+  direction: rtl;
+}
+
+/* RTL Support for flex items */
+.flex-row-reverse {
+  flex-direction: row-reverse;
+}
+
+/* Apple Typography Scales */
+.text-display {
+  font-size: 48px;
+  line-height: 1.08349;
+  font-weight: 600;
+  letter-spacing: -.003em;
+}
+
+.text-large-title {
+  font-size: 34px;
+  line-height: 1.17647;
+  font-weight: 700;
+  letter-spacing: .007em;
+}
+
+.text-title-1 {
+  font-size: 28px;
+  line-height: 1.21429;
+  font-weight: 700;
+  letter-spacing: .007em;
+}
+
+.text-title-2 {
+  font-size: 22px;
+  line-height: 1.27273;
+  font-weight: 600;
+  letter-spacing: .011em;
+}
+
+.text-title-3 {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: .012em;
+}
+
+.text-headline {
+  font-size: 17px;
+  line-height: 1.29412;
+  font-weight: 600;
+  letter-spacing: -.022em;
+}
+
+.text-body {
+  font-size: 17px;
+  line-height: 1.47059;
+  font-weight: 400;
+  letter-spacing: -.022em;
+}
+
+.text-callout {
+  font-size: 16px;
+  line-height: 1.3125;
+  font-weight: 400;
+  letter-spacing: -.020em;
+}
+
+.text-subhead {
+  font-size: 15px;
+  line-height: 1.33333;
+  font-weight: 400;
+  letter-spacing: -.016em;
+}
+
+.text-footnote {
+  font-size: 13px;
+  line-height: 1.38462;
+  font-weight: 400;
+  letter-spacing: -.078em;
+}
+
+.text-caption-1 {
+  font-size: 12px;
+  line-height: 1.33333;
+  font-weight: 400;
+  letter-spacing: -.040em;
+}
+
+.text-caption-2 {
+  font-size: 11px;
+  line-height: 1.36364;
+  font-weight: 400;
+  letter-spacing: .066em;
+}
+
+/* Apple Colors */
+.text-system-blue { color: #007AFF; }
+.text-system-green { color: #34C759; }
+.text-system-orange { color: #FF9500; }
+.text-system-red { color: #FF3B30; }
+.text-system-purple { color: #AF52DE; }
+.text-system-pink { color: #FF2D92; }
+.text-system-teal { color: #30B0C7; }
+.text-system-indigo { color: #5856D6; }
+
+.bg-system-blue { background-color: #007AFF; }
+.bg-system-green { background-color: #34C759; }
+.bg-system-orange { background-color: #FF9500; }
+.bg-system-red { background-color: #FF3B30; }
+
+/* Custom scrollbar (webkit) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
 }
